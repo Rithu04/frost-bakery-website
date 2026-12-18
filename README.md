@@ -45,14 +45,32 @@ docker rm frost-bakery-container
 
 ## Docker Hub
 
-The Docker image can also be published to Docker Hub. Tag it with your Docker Hub username and push it:
+The Docker image is published under the Docker Hub account **rithikkaaaaaa**.
+
+**Docker Hub repository:** https://hub.docker.com/r/rithikkaaaaaa/frost-bakery
+
+Pull and run the published image:
 
 ```powershell
-docker tag frost-bakery:v1 YOUR_DOCKERHUB_USERNAME/frost-bakery:v1
-docker push YOUR_DOCKERHUB_USERNAME/frost-bakery:v1
+# Download the image from Docker Hub
+docker pull rithikkaaaaaa/frost-bakery:v1
+
+# Run the downloaded image
+docker run -d -p 8080:80 --name frost-bakery-container rithikkaaaaaa/frost-bakery:v1
 ```
 
-Replace `YOUR_DOCKERHUB_USERNAME` with your Docker Hub username.
+If the Docker Hub repository has not been pushed yet, publish it with:
+
+```powershell
+docker tag frost-bakery:v1 rithikkaaaaaa/frost-bakery:v1
+docker push rithikkaaaaaa/frost-bakery:v1
+```
+
+## GitHub
+
+GitHub contains the website source code, Dockerfile, and this documentation.
+
+**Source code:** https://github.com/Rithu04/frost-bakery-website
 
 ## Project structure
 
@@ -72,4 +90,4 @@ The original Frost Bakery template is from [TemplateMo – Template 613: Frost B
 
 ---
 
-Created as a practice project to learn static website hosting, Docker image creation, container execution, and publishing code to GitHub.
+Created as a practice project to learn static website hosting, Docker image creation, container execution, Docker Hub image publishing, and GitHub version control.
